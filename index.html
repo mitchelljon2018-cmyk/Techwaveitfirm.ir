@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techwave Inc. | Bomi County's Premier IT & Academy</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --dark: #011627;
+            --accent: #00d4ff;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
+        body { background: #f0f4f8; color: #333; line-height: 1.7; overflow-x: hidden; }
+
+        /* HEADER & NAV */
+        header { background: var(--white); padding: 10px 5%; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: auto; }
+        .logo img { height: 50px; border-radius: 8px; }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .menu-toggle span { width: 25px; height: 3px; background: var(--dark); transition: 0.3s; }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* CONTACT STRIP */
+        .contact-strip { background: var(--primary); color: white; padding: 10px 5%; text-align: center; font-size: 0.85rem; margin-top: 70px; position: relative; z-index: 10; }
+        .contact-strip a { color: var(--accent); text-decoration: none; font-weight: bold; margin: 0 10px; white-space: nowrap; }
+
+        /* SLIDER HERO SECTION */
+        .slider-container {
+            position: relative;
+            height: 80vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .slides { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .slide {
+            position: absolute; width: 100%; height: 100%; opacity: 0;
+            animation: slideShow 15s infinite; background-size: cover; background-position: center;
+        }
+
+        .slide:nth-child(1) { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1500'); animation-delay: 0s; }
+        .slide:nth-child(2) { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1500'); animation-delay: 5s; }
+        .slide:nth-child(3) { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1500'); animation-delay: 10s; }
+
+        @keyframes slideShow {
+            0% { opacity: 0; transform: scale(1.1); }
+            5% { opacity: 1; }
+            33% { opacity: 1; }
+            38% { opacity: 0; transform: scale(1); }
+            100% { opacity: 0; }
+        }
+
+        .hero-content { position: relative; z-index: 5; max-width: 90%; padding: 20px; }
+        .hero h1 { font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); line-height: 1.2; }
+        .hero p { font-size: clamp(1rem, 4vw, 1.25rem); background: rgba(0,0,0,0.3); display: inline-block; padding: 8px 25px; border-radius: 50px; }
+
+        /* BOMI COUNTY PRIDE */
+        .location-section { background: var(--white); padding: 60px 5%; border-bottom: 5px solid #2d6a4f; }
+        .location-flex { display: flex; align-items: center; justify-content: center; gap: 40px; max-width: 1200px; margin: auto; flex-wrap: wrap; }
+        .flag-box img { width: 100%; max-width: 350px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-radius: 10px; }
+        .location-text { flex: 1; min-width: 300px; }
+
+        /* CEO SECTION */
+        .ceo-section { padding: 60px 5%; background: #f9fbff; }
+        .ceo-card { display: flex; align-items: center; gap: 40px; max-width: 1100px; margin: auto; flex-wrap: wrap; }
+        .ceo-img { width: 100%; max-width: 300px; aspect-ratio: 1/1; border-radius: 30px; object-fit: cover; border: 8px solid var(--white); box-shadow: 0 20px 50px rgba(0,0,0,0.1); margin: 0 auto; }
+        .ceo-info { flex: 1; min-width: 300px; }
+
+        /* GRID & CARDS */
+        .container { padding: 60px 5%; max-width: 1400px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); color: var(--dark); }
+        .section-title div { width: 60px; height: 4px; background: var(--gold); margin: 15px auto; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .detail-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #eee; }
+        .detail-card:hover { transform: translateY(-10px); }
+        .card-img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 25px; }
+        .detail-card h3 { color: var(--primary); margin-bottom: 10px; }
+        .detail-card ul { list-style: none; margin-top: 15px; }
+        .detail-card ul li { margin-bottom: 8px; padding-left: 20px; position: relative; font-size: 0.95rem; }
+        .detail-card ul li::before { content: '➔'; position: absolute; left: 0; color: var(--gold); }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: #fff; padding: 60px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-bottom { text-align: center; opacity: 0.6; font-size: 0.85rem; border-top: 1px solid #222; padding-top: 20px; }
+
+        /* RESPONSIVE BREAKPOINTS */
+        @media (max-width: 850px) {
+            .menu-toggle { display: flex; }
+            .nav-links {
+                position: absolute; top: 100%; left: 0; width: 100%; background: var(--white);
+                flex-direction: column; padding: 20px; gap: 15px; border-top: 1px solid #eee;
+                display: none; /* Controlled by JS */
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+            .nav-links.active { display: flex; }
+            .contact-strip { font-size: 0.75rem; padding: 15px 5%; }
+            .hero-content { padding-top: 40px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero p { border-radius: 15px; }
+            .location-text, .ceo-info { text-align: center; }
+            .ceo-info p { border-left: none; border-top: 4px solid var(--gold); padding-top: 15px; padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><img src="images/received_1334134555225579.jpeg" alt="Techwave Logo"></div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">IT Firm</a></li>
+                <li><a href="#academy">Academy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="contact-strip">
+        Tubmanburg Office: <a href="tel:0778053217">0778053217</a> | <a href="tel:0880390327">0880390327</a>
+    </div>
+
+    <section id="home" class="slider-container hero">
+        <div class="slides">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Techwave IT Firm & Academy</h1>
+            <p>Advancing Liberia's Technical Future</p>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <div class="location-flex">
+            <div class="flag-box">
+                <img src="images/images.png" alt="Bomi County Flag">
+            </div>
+            <div class="location-text">
+                <h2 style="color: var(--dark); margin-bottom: 15px;">Headquartered in Bomi County</h2>
+                <p>Located in <strong>Tubmanburg</strong>, Techwave is committed to decentralizing high-quality IT services. We serve local businesses and students with international standards.</p>
+                <p style="margin-top: 15px; font-weight: bold; color: var(--primary);">📍 Tubmanburg, Bomi County, Liberia</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ceo-section">
+        <div class="ceo-card">
+            <img src="images/Gemini_Generated_Image_yhgs7ryhgs7ryhgs 1.png" alt="Mitchell Johnson" class="ceo-img">
+            <div class="ceo-info">
+                <h2 style="color: var(--dark);">Mitchell Johnson</h2>
+                <h4 style="color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">CEO & Founder</h4>
+                <p style="font-style: italic; border-left: 4px solid var(--gold); padding-left: 20px;">"Techwave was founded to bridge the digital divide. By placing our office in Bomi, we ensure that the next generation of Liberian tech leaders has access to professional tools."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container">
+        <div class="section-title">
+            <h2>IT Firm Services</h2>
+            <div></div>
+        </div>
+        <div class="grid">
+            <div class="detail-card">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800" alt="Corporate Support" class="card-img">
+                <div class="card-content">
+                    <h3>Corporate IT Support</h3>
+                    <p>Full-scale technical support ensuring business continuity and security.</p>
+                    <ul>
+                        <li>Network Installation</li>
+                        <li>Hardware Repairs</li>
+                        <li>Data Backup</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-card">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800" alt="Software Dev" class="card-img">
+                <div class="card-content">
+                    <h3>Software & Web Dev</h3>
+                    <p>Custom digital solutions to automate and grow your business.</p>
+                    <ul>
+                        <li>Responsive Websites</li>
+                        <li>Inventory Systems</li>
+                        <li>Mobile Applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="academy" style="background: #eef3f8;" class="container">
+        <div class="section-title">
+            <h2>Professional Academy</h2>
+            <div></div>
+        </div>
+        <div class="grid">
+            <div class="detail-card">
+                <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800" alt="Coding" class="card-img">
+                <div class="card-content">
+                    <h3>Programming Track</h3>
+                    <p>Master the world's most in-demand languages with hands-on projects.</p>
+                    <ul>
+                        <li>Python, Java, & C++</li>
+                        <li>Web Design</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-card">
+                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800" alt="Business Tools" class="card-img">
+                <div class="card-content">
+                    <h3>Business Essentials</h3>
+                    <p>Essential skills for the modern professional workspace.</p>
+                    <ul>
+                        <li>Advanced MS Office</li>
+                        <li>Graphic Design</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: var(--gold); margin-bottom: 15px;">TECHWAVE INC.</h3>
+                <p>📍 Tubmanburg, Bomi County</p>
+                <p>Liberia, West Africa</p>
+            </div>
+            <div>
+                <h3 style="color: var(--gold); margin-bottom: 15px;">Contact Us</h3>
+                <p>📧 mitchelljon2018@gmail.com</p>
+                <p>📞 0778053217</p>
+            </div>
+            <div>
+                <h3 style="color: var(--gold); margin-bottom: 15px;">Our Hours</h3>
+                <p>Mon - Fri: 8am - 5pm</p>
+                <p>Sat: 9am - 4pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Techwave Inc. | Bomi County.
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        menuToggle.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
